@@ -1,0 +1,38 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test.mjs
+  release:
+    needs: test
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'fangteng0505/buck-design-lab' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.head_commit.message == 'release: v0.1.0'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish standalone HTML
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp index.html buck-design-lab.html
+          sha256sum buck-design-lab.html > SHA256SUMS
+          gh release create v0.1.0 buck-design-lab.html SHA256SUMS --target "$GITHUB_SHA" \
+            --title "Buck Design Lab v0.1.0" \
+            --notes "下载 buck-design-lab.html，双击即可离线运行。 Explore an ideal fixed-frequency step-down converter. Check the conduction boundary, inspect triangular inductor current and split the estimated output ripple into capacitance and ESR terms."
