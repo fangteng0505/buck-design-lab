@@ -1,12 +1,14 @@
 # Buck Design Lab · Buck 降压计算器
 
+**[在线使用 / Open in browser](https://fangteng0505.github.io/buck-design-lab/)** · 无需安装，计算在本机浏览器完成。
+
 [![Tests](https://github.com/fangteng0505/buck-design-lab/actions/workflows/check.yml/badge.svg)](https://github.com/fangteng0505/buck-design-lab/actions/workflows/check.yml) · [下载离线版 / Download HTML](https://github.com/fangteng0505/buck-design-lab/releases/latest/download/buck-design-lab.html) · [MIT](LICENSE)
 
 Explore an ideal fixed-frequency step-down converter. Check the conduction boundary, inspect triangular inductor current and split the estimated output ripple into capacitance and ESR terms.
 
 ## 快速开始
 
-估算稳态纹波，检查轻载边界与电容需求。 下载上方 HTML 文件，用现代浏览器直接打开。也可以下载本仓库并双击 `index.html`。无需安装依赖或启动服务器。数据与计算都留在浏览器中。
+估算稳态纹波，检查轻载边界与电容需求。 点击上方在线入口，或下载 HTML 文件，用现代浏览器直接打开。也可以下载本仓库并双击 `index.html`。无需安装依赖或启动服务器。数据与计算都留在浏览器中。
 
 默认 12 V → 5 V，2 A，500 kHz，10 µH，47 µF，ESR 10 mΩ。占空比约 41.67%，电流峰峰值约 0.5833 A，电压纹波估计约 8.94 mV。改为 0.1 A 观察断续导通提示。将 ESR 设为 50 mΩ 可检查 20 mV 预算为何不足。
 
@@ -22,7 +24,7 @@ CSV 按参数、值、单位三列保存。BCM 表示临界状态，DCM 仅导�
 
 ## Development
 
-Open `index.html` in a modern browser. The interface is in Simplified Chinese. There are no build steps, CDNs or runtime dependencies. Use Node.js 22+ for tests.
+Use the [live app](https://fangteng0505.github.io/buck-design-lab/) or open `index.html` in a modern browser. The interface is in Simplified Chinese. There are no build steps, CDNs or runtime dependencies. Use Node.js 22+ for tests.
 
 ```sh
 node --test test.mjs
